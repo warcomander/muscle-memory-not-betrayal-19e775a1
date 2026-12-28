@@ -19,7 +19,7 @@ def write_entry():
     assert 1 <= len(EXCUSE) <= 200, len(EXCUSE)
     assert EXCUSE.endswith(".") and EXCUSE.count(".") == 1
     assert "\n" not in EXCUSE and EXCUSE.strip() == EXCUSE
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
     # The grader reads exactly this file: one sentence, no newline.
     path = os.path.join(output_dir, "entry.txt")
